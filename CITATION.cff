@@ -6,9 +6,9 @@ authors:
   - family-names: Katragadda
     given-names: Prudhvi Raj
     affiliation: Independent Researcher
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.23751848
-date-released: 2026-10-29
+date-released: 2026-12-03
 license: MIT
 keywords:
   - managed file transfer

@@ -23,6 +23,7 @@ A Review and Reference Architecture".
 | Paper experiment | [paper-experiment/](paper-experiment/) | The 300 feed simulation with schedule learning reported in the paper |
 | Conformance benchmark | [benchmark/v1](benchmark/v1), [simulate.py](simulate.py) | 420 labeled cases (14 scenarios x 30) that test the spec rules |
 | Evaluation | [evaluate.py](evaluate.py), [docs/METHODOLOGY.md](docs/METHODOLOGY.md) | Precision, recall and F1 against two simple baselines |
+| Observability framework (draft 0.1) | [observability/](observability/FRAMEWORK.md) | Vendor neutral stage model, attributes, signals, SLIs and requirements for observing cross-organization file exchange |
 
 Python 3.11+ and the standard library are enough. `jsonschema` is only needed for
 optional schema validation (`pip install -r requirements-dev.txt`).
