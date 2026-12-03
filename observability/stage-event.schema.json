@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transfer Observability Framework 0.1 stage event",
+  "type": "object",
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "mft.transfer.id": {"type": "string", "minLength": 1},
+    "mft.feed.id": {"type": "string", "minLength": 1},
+    "mft.partner.id": {"type": "string", "minLength": 1},
+    "mft.occurrence.id": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "mft.stage": {"enum": ["expected", "received", "validated", "routed", "delivered", "transport_ack", "business_ack"]},
+    "mft.status": {"enum": ["success", "failed"]},
+    "mft.hop.role": {"enum": ["edge_gateway", "core", "cloud_connector", "partner", "evaluator"]},
+    "mft.direction": {"enum": ["inbound", "outbound"]},
+    "mft.protocol": {"enum": ["sftp", "ftps", "as2", "https", "cd", "other"]},
+    "mft.bytes": {"type": "integer", "minimum": 0},
+    "mft.checksum.algorithm": {"type": "string", "minLength": 1},
+    "mft.checksum.match": {"type": "boolean"},
+    "mft.crypto.operation": {"enum": ["encrypt", "decrypt", "sign", "verify"]},
+    "mft.crypto.key.id": {"type": "string", "minLength": 1},
+    "mft.crypto.key.days_to_expiry": {"type": "integer"},
+    "mft.ack.ref": {"type": "string", "minLength": 1},
+    "mft.error.class": {"enum": ["auth", "crypto", "network", "partner_unavailable", "validation", "routing", "other"]}
+  },
+  "required": ["timestamp", "mft.transfer.id", "mft.feed.id", "mft.partner.id", "mft.occurrence.id", "mft.stage", "mft.status", "mft.hop.role"],
+  "additionalProperties": false,
+  "allOf": [
+    {"if": {"properties": {"mft.stage": {"enum": ["transport_ack", "business_ack"]}}},
+     "then": {"required": ["mft.ack.ref"]}},
+    {"if": {"properties": {"mft.status": {"const": "failed"}}},
+     "then": {"required": ["mft.error.class"]}}
+  ]
+}
